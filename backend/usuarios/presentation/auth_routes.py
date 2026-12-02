@@ -8,33 +8,17 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, Upload
 from pydantic import BaseModel, Field, ConfigDict, field_validator
 from typing import Literal
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy import Column, ForeignKey, Integer, String, DateTime, LargeBinary
 from sqlalchemy.orm import Session
-from backend.database import Base, get_db
-from backend.usuarios.infraestructure.models import (
-    UsuarioModel, EstudianteModel, ProfesorModel, AdministrativoModel, RolModel
+from backend.database import get_db
+from backend.usuarios.infrastructure.models import (
+    UsuarioModel, EstudianteModel, ProfesorModel, AdministrativoModel, RolModel,
+    CuentaModel, SesionModel
 )
 from backend.usuarios.domain.usuario import EstadoUsuario
 from backend.usuarios.application.validar_institucional import validador_institucional
 from backend.shared.mailer import (
-    correo_solicitud_recibida, correo_aprobacion, correo_rechazo
+    correo_solicitud_recibida
 )
-import os
-from pathlib import Path
-
-# ---- Modelos de cuenta y sesión ----
-class CuentaModel(Base):
-    __tablename__ = 'cuentas'
-    usuario_id = Column(Integer, ForeignKey('usuarios.id'), primary_key=True)
-    password_hash = Column(String, nullable=False)
-    constancia_blob = Column(LargeBinary, nullable=True)
-    constancia_nombre = Column(String, nullable=True)
-
-class SesionModel(Base):
-    __tablename__ = 'sesiones'
-    token_hash = Column(String, primary_key=True)
-    usuario_id = Column(Integer, ForeignKey('usuarios.id'), nullable=False)
-    expires_at = Column(DateTime, nullable=False)
 
 router = APIRouter(prefix='/auth', tags=['Autenticacion'])
 COOKIE = 'epcc_session'
@@ -91,8 +75,12 @@ def usuario_actual(request: Request, db: Session = Depends(get_db)):
         raise HTTPException(401, 'La cuenta no esta activa.')
     return user
 
+def es_admin(user) -> bool:
+    return bool(user.rol and user.rol.nombre == 'ADMIN')
+
+
 def administrador(user=Depends(usuario_actual)):
-    if not user.rol or user.rol.nombre != 'ADMIN':
+    if not es_admin(user):
         raise HTTPException(403, 'Esta accion requiere una cuenta administrativa.')
     return user
 
@@ -110,7 +98,7 @@ def perfil(user, db: Session = None):
     datos = {
         'id': user.id, 'nombre': user.nombre, 'correo': user.correo_institucional,
         'tipo': user.tipo,
-        'administrador': bool(user.rol and user.rol.nombre == 'ADMIN')
+        'administrador': es_admin(user)
     }
     datos.update(
         codigo=user.codigo_institucional, credibilidad=user.credibilidad,

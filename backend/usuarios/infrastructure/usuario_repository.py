@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 from backend.usuarios.domain.usuario import (
     Estudiante, Profesor, Administrativo, Usuario, EstadoUsuario
 )
-from backend.usuarios.infraestructure.models import (
+from backend.usuarios.infrastructure.models import (
     UsuarioModel,
     EstudianteModel,
     ProfesorModel,
@@ -60,7 +60,7 @@ class UsuarioRepository:
 
         self.db.add(db_usuario)
         if password_hash:
-            from backend.usuarios.presentation.auth_routes import CuentaModel
+            from backend.usuarios.infrastructure.models import CuentaModel
             self.db.flush()
             self.db.add(CuentaModel(usuario_id=db_usuario.id, password_hash=password_hash))
         self.db.commit()
@@ -144,7 +144,7 @@ class UsuarioRepository:
         if not usuario:
             raise ValueError(f"Usuario con id {id_usuario} no encontrado")
 
-        from backend.usuarios.presentation.auth_routes import CuentaModel, SesionModel
+        from backend.usuarios.infrastructure.models import CuentaModel, SesionModel
         self.db.query(SesionModel).filter(SesionModel.usuario_id == id_usuario).delete()
         self.db.query(CuentaModel).filter(CuentaModel.usuario_id == id_usuario).delete()
         self.db.delete(usuario)

@@ -16,10 +16,10 @@ from sqlalchemy import MetaData, create_engine, func, inspect, select, text
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from backend.database import Base, engine
-from backend.usuarios.infraestructure import models as usuarios
-from backend.recursos.infraestructure import models as recursos
-from backend.prestamos.infraestructure import models as prestamos
-from backend.usuarios.presentation.auth_routes import CuentaModel, SesionModel
+from backend.usuarios.infrastructure import models as usuarios
+from backend.recursos.infrastructure import models as recursos
+from backend.prestamos.infrastructure import models as prestamos
+from backend.usuarios.infrastructure.models import CuentaModel, SesionModel
 
 
 def migrar(source_path, destination, apply=False):

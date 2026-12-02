@@ -1,10 +1,10 @@
-import RegistroCuentaForm from './usuario/RegistroCuentaForm'
-import { login, me, logout } from './api/auth'
-import type { SessionUser } from './api/auth'
+import RegistroCuentaForm from '../usuario/RegistroCuentaForm'
+import { login, me, logout } from '../../api/auth'
+import type { SessionUser } from '../../api/auth'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import Workspace from './Workspace'
-import './App.css'
+import Workspace from '../workspace/Workspace'
+import '../../App.css'
 import './Login.css'
 
 export default function Login() {

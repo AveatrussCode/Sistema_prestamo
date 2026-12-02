@@ -1,8 +1,9 @@
-from backend.usuarios.presentation.auth_routes import usuario_actual, CuentaModel
+from backend.usuarios.presentation.auth_routes import usuario_actual, es_admin
+from backend.usuarios.infrastructure.models import CuentaModel
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 from backend.database import get_db
-from backend.usuarios.infraestructure.usuario_repository import UsuarioRepository
+from backend.usuarios.infrastructure.usuario_repository import UsuarioRepository
 
 router = APIRouter(prefix='/usuarios', tags=['Usuarios'])
 MAX_BYTES = 5 * 1024 * 1024
@@ -17,7 +18,7 @@ def estudiante(usuario_id: int, db: Session):
 
 @router.put('/{usuario_id}/constancia-matricula')
 async def subir_constancia(usuario_id: int, request: Request, db: Session = Depends(get_db), actor=Depends(usuario_actual)):
-    if actor.id != usuario_id and (not actor.rol or actor.rol.nombre != "ADMIN"):
+    if actor.id != usuario_id and not es_admin(actor):
         raise HTTPException(403, "No puedes acceder a la constancia de otro usuario.")
     estudiante(usuario_id, db)
     if request.headers.get('content-type', '').split(';')[0] != 'application/pdf':
@@ -34,7 +35,7 @@ async def subir_constancia(usuario_id: int, request: Request, db: Session = Depe
 
 @router.get('/{usuario_id}/constancia-matricula')
 def descargar_constancia(usuario_id: int, db: Session = Depends(get_db), actor=Depends(usuario_actual)):
-    if actor.id != usuario_id and (not actor.rol or actor.rol.nombre != "ADMIN"):
+    if actor.id != usuario_id and not es_admin(actor):
         raise HTTPException(403, "No puedes acceder a la constancia de otro usuario.")
     estudiante(usuario_id, db)
     

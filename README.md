@@ -73,14 +73,6 @@ universidad.
 - RNF06 Rendimiento
 - RNF07 Mantenibilidad
 
-## Diagrama de clases
-
-<!-- Agregar aquí la imagen del diagrama de clases. -->
-
-![Diagrama de clases](docs/diagramas/diagrama-clases.png)
-
-_Reemplazar la ruta anterior por la ubicación real de la imagen._
-
 ## Bounded Contexts
 
 El sistema se divide provisionalmente en cuatro Bounded Contexts:
@@ -91,11 +83,8 @@ El sistema se divide provisionalmente en cuatro Bounded Contexts:
 4. **Control y Seguimiento:** historial, notificaciones, auditoría y
    penalizaciones.
 
-<!-- Agregar aquí la imagen del diagrama de Bounded Contexts. -->
 
-![Bounded Contexts](docs/diagramas/bounded-contexts.png)
 
-_Reemplazar la ruta anterior por la ubicación real de la imagen._
 
 ## Estructura actual de carpetas
 
@@ -189,9 +178,6 @@ Si la base compartida ya está preparada, los colaboradores solo configuran la c
 
 ## Guías y comprobaciones
 
-- [Base compartida y migración a Neon](docs/BASE_COMPARTIDA.md).
-- [Guion de demostración](docs/GUIA_PRESENTACION.md).
-- [Explicación del código y la base](docs/EXPLICACION_CODIGO_Y_BD.md).
 - API en SQLite temporal: `python -m unittest discover -s tests -v`.
 - PostgreSQL en esquema temporal: `python -X utf8 scripts/verificar_postgres.py`.
 - Frontend, desde `frontend`: `npm.cmd run lint` y `npm.cmd run build`.

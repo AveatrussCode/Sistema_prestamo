@@ -8,9 +8,9 @@ from backend.database import engine, Base, SessionLocal
 from backend.usuarios.presentation.auth_routes import router as auth_router, usuario_actual, administrador
 
 # Modelos ANTES de create_all
-from backend.usuarios.infraestructure.models import UsuarioModel, RolModel
-from backend.recursos.infraestructure.models import CategoriaModel, ObjetoModel
-from backend.prestamos.infraestructure.models import ReservaModel
+from backend.usuarios.infrastructure.models import UsuarioModel, RolModel
+from backend.recursos.infrastructure.models import CategoriaModel, ObjetoModel
+from backend.prestamos.infrastructure.models import ReservaModel
 
 # Rutas
 from backend.usuarios.presentation.usuario_routes import router as usuario_router
@@ -23,7 +23,7 @@ from backend.prestamos.presentation.prestamo_routes import router as prestamo_ro
 
 from backend.control.presentation.reporte_routes import router as reporte_router
 
-from backend.usuarios.infraestructure.seed_roles import seed_roles
+from backend.usuarios.infrastructure.seed_roles import seed_roles
 
 
 

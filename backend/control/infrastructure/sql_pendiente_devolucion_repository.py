@@ -5,9 +5,9 @@ from sqlalchemy.orm import Session
 from backend.control.domain.pendiente_devolucion import PendienteDevolucion
 from backend.control.domain.pendiente_devolucion_repository import PendienteDevolucionRepository
 from backend.prestamos.domain.enums import EstadoPrestamo
-from backend.prestamos.domain.Prestamo import Prestamo
-from backend.prestamos.infraestructure.models import PrestamoModel
-from backend.usuarios.infraestructure.models import UsuarioModel
+from backend.prestamos.domain.prestamo import Prestamo
+from backend.prestamos.infrastructure.models import PrestamoModel
+from backend.usuarios.infrastructure.models import UsuarioModel
 
 
 class SqlPendienteDevolucionRepository(PendienteDevolucionRepository):

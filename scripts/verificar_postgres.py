@@ -11,12 +11,12 @@ from sqlalchemy.orm import Session
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from backend.database import Base, engine
-from backend.usuarios.infraestructure.models import RolModel, EstudianteModel
-from backend.usuarios.infraestructure.usuario_repository import UsuarioRepository
-from backend.usuarios.presentation.auth_routes import CuentaModel, SesionModel
-from backend.recursos.infraestructure.models import CategoriaModel, ObjetoModel
-from backend.recursos.infraestructure.sql_objeto_repository import SqlObjetoRepository
-from backend.prestamos.infraestructure.sql_reserva_repository import SqlReservaRepository
+from backend.usuarios.infrastructure.models import RolModel, EstudianteModel
+from backend.usuarios.infrastructure.usuario_repository import UsuarioRepository
+from backend.usuarios.infrastructure.models import CuentaModel, SesionModel
+from backend.recursos.infrastructure.models import CategoriaModel, ObjetoModel
+from backend.recursos.infrastructure.sql_objeto_repository import SqlObjetoRepository
+from backend.prestamos.infrastructure.sql_reserva_repository import SqlReservaRepository
 from backend.prestamos.application.reserva_service import ReservaService
 from backend.prestamos.application.prestamo_service import PrestamoService
 from backend.recursos.domain.enums import EstadoFisico

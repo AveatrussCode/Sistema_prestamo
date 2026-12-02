@@ -1,4 +1,4 @@
-from backend.usuarios.presentation.auth_routes import usuario_actual, administrador
+from backend.usuarios.presentation.auth_routes import usuario_actual, administrador, es_admin
 from datetime import date
 
 from fastapi import APIRouter, Depends, Query, HTTPException
@@ -8,10 +8,10 @@ from sqlalchemy.orm import Session
 from backend.database import get_db
 from backend.prestamos.application.reserva_service import ReservaService
 from backend.prestamos.domain.reserva import EstadoReserva, Reserva
-from backend.prestamos.infraestructure.sql_reserva_repository import SqlReservaRepository
-from backend.recursos.infraestructure.sql_objeto_repository import SqlObjetoRepository
-from backend.recursos.infraestructure.models import ObjetoModel
-from backend.usuarios.infraestructure.usuario_repository import UsuarioRepository
+from backend.prestamos.infrastructure.sql_reserva_repository import SqlReservaRepository
+from backend.recursos.infrastructure.sql_objeto_repository import SqlObjetoRepository
+from backend.recursos.infrastructure.models import ObjetoModel
+from backend.usuarios.infrastructure.usuario_repository import UsuarioRepository
 
 router = APIRouter(prefix="/reservas", tags=["Reservas"])
 
@@ -98,9 +98,6 @@ def cancelar_reserva(id_reserva: int, actor=Depends(usuario_actual), db: Session
 def finalizar_reserva(id_reserva: int, db: Session = Depends(get_db), servicio: ReservaService = Depends(get_reserva_service)):
     return _a_dict(servicio.finalizar(id_reserva), db)
 
-
-def es_admin(actor):
-    return bool(actor.rol and actor.rol.nombre == 'ADMIN')
 
 def comprobar_acceso(actor, reserva):
     if not es_admin(actor) and reserva.usuario_id != actor.id:

@@ -1,8 +1,8 @@
-import { API_URL } from '../api/client'
-import { api } from '../api/client'
-import type { Usuario } from '../api/usuarios'
-export { listarUsuarios } from '../api/usuarios'
-export type { Usuario } from '../api/usuarios'
+import { API_URL } from '../../api/client'
+import { api } from '../../api/client'
+import type { Usuario } from '../../api/usuarios'
+export { listarUsuarios } from '../../api/usuarios'
+export type { Usuario } from '../../api/usuarios'
 export type TipoUsuario = 'Estudiante' | 'Profesor' | 'Administrativo'
 export type EstadoUsuario = NonNullable<Usuario['estado']>
 export interface NuevoUsuario {

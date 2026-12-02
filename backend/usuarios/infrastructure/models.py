@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, ForeignKey, Enum as SQLEnum, DateTime, Boolean
+from sqlalchemy import Column, Integer, String, Float, ForeignKey, Enum as SQLEnum, DateTime, Boolean, LargeBinary
 from sqlalchemy.orm import relationship
 from backend.database import Base
 from backend.usuarios.domain.usuario import EstadoUsuario
@@ -56,3 +56,18 @@ class ProfesorModel(UsuarioModel):
 
 class AdministrativoModel(UsuarioModel):
     __mapper_args__ = {'polymorphic_identity': 'administrativo'}
+
+
+class CuentaModel(Base):
+    __tablename__ = 'cuentas'
+    usuario_id = Column(Integer, ForeignKey('usuarios.id'), primary_key=True)
+    password_hash = Column(String, nullable=False)
+    constancia_blob = Column(LargeBinary, nullable=True)
+    constancia_nombre = Column(String, nullable=True)
+
+
+class SesionModel(Base):
+    __tablename__ = 'sesiones'
+    token_hash = Column(String, primary_key=True)
+    usuario_id = Column(Integer, ForeignKey('usuarios.id'), nullable=False)
+    expires_at = Column(DateTime, nullable=False)

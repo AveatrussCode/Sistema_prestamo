@@ -6,20 +6,21 @@ from sqlalchemy.orm import Session
 from datetime import datetime, timezone
 
 from backend.database import get_db
-from backend.usuarios.presentation.auth_routes import hash_password, administrador, CuentaModel, validar_correo_unsa
+from backend.usuarios.presentation.auth_routes import hash_password, administrador, validar_correo_unsa
+from backend.usuarios.infrastructure.models import CuentaModel
 from backend.usuarios.application.registrar_usuario import RegistrarUsuarioUseCase
 from backend.usuarios.application.asignar_rol import AsignarRolUseCase
 from backend.usuarios.application.gestionar_perfil import (
     GestionarPerfilUseCase,
     GestionarCredibilidadUseCase,
 )
-from backend.usuarios.infraestructure.usuario_repository import (
+from backend.usuarios.infrastructure.usuario_repository import (
     UsuarioRepository,
     RolRepository,
 )
 from backend.shared.mailer import correo_aprobacion, correo_rechazo
 from backend.usuarios.domain.usuario import EstadoUsuario
-from backend.usuarios.infraestructure.models import UsuarioModel
+from backend.usuarios.infrastructure.models import UsuarioModel
 
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
 

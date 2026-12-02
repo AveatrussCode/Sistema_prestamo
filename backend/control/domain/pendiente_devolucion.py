@@ -6,7 +6,7 @@ así la regla de "vencido" se define en un solo lugar.
 from dataclasses import dataclass
 from datetime import date
 
-from backend.prestamos.domain.Prestamo import Prestamo
+from backend.prestamos.domain.prestamo import Prestamo
 
 
 @dataclass

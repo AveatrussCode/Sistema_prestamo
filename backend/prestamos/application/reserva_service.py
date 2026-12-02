@@ -20,7 +20,7 @@ class ReservaService:
         self._usuarios = usuarios
         self._credibilidad = credibilidad
 
-    # ---------- crear ----------
+    # crear 
 
     def crear(self, usuario_id: int, objeto_id: int, fecha_inicio: date, fecha_fin: date,
               hoy: Optional[date] = None) -> Reserva:

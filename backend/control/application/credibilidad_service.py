@@ -28,9 +28,6 @@ def _ahora() -> datetime:
 class CredibilidadService(CredibilidadPort):
     def __init__(self, repo: CredibilidadRepository):
         self._repo = repo
-
-    # ---------- el único punto donde cambia la credibilidad ----------
-
     def _aplicar(self, usuario_id: int, tipo: T, puntos: float, motivo: str, *, automatico: bool = True,
                  realizado_por: Optional[int] = None, prestamo_id: Optional[int] = None,
                  reserva_id: Optional[int] = None, anula_a: Optional[int] = None) -> Optional[MovimientoCredibilidad]:
@@ -49,8 +46,7 @@ class CredibilidadService(CredibilidadPort):
         self._repo.guardar_valor(usuario_id, nuevo)
         return self._repo.guardar_movimiento(movimiento)
 
-    # ---------- eventos automáticos ----------
-
+    # eventos automaticos 
     def registrar_devolucion(self, usuario_id: int, prestamo_id: int, fecha_inicio: date, fecha_prevista: date,
                              fecha_real: date, estado_fisico: EstadoFisico, confirmar: bool = True) -> None:
         u = self._repo.obtener_usuario(usuario_id)
@@ -122,7 +118,7 @@ class CredibilidadService(CredibilidadPort):
         if self._repo.tiene_prestamo_vencido(usuario_id, hoy):
             raise DomainError("El usuario tiene un préstamo vencido; no puede recibir otro equipo.")
 
-    # ---------- acciones del administrador ----------
+    # acciones del administrador 
 
     def ajustar(self, usuario_id: int, admin_id: int, motivo: str, *, valor: Optional[float] = None,
                 delta: Optional[float] = None) -> MovimientoCredibilidad:

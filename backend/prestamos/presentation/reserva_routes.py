@@ -76,7 +76,7 @@ def procesar_vencidas(db: Session = Depends(get_db), servicio: ReservaService = 
     return [_a_dict(r, db) for r in servicio.marcar_vencidas()]
 
 
-# ---------- Rutas con parámetros ----------
+#  Rutas con parámetros 
 
 @router.get("/{id_reserva}")
 def obtener_reserva(id_reserva: int, actor=Depends(usuario_actual), db: Session = Depends(get_db), servicio: ReservaService = Depends(get_reserva_service)):

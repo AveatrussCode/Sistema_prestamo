@@ -4,7 +4,6 @@ from datetime import date
 
 from backend.prestamos.domain.enums import EstadoPrestamo
 
-
 @dataclass
 class Prestamo:
     id_prestamo: int

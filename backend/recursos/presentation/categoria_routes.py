@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from backend.database import get_db
 from backend.recursos.domain.categoria import Categoria
-from backend.recursos.infraestructure.sql_categoria_repository import SqlCategoriaRepository
+from backend.recursos.infrastructure.sql_categoria_repository import SqlCategoriaRepository
 from backend.shared.errors import DomainError
 
 router = APIRouter(prefix="/categorias", tags=["Categorías"])

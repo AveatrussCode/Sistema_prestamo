@@ -8,11 +8,11 @@ from backend.control.domain.credibilidad_repository import CredibilidadRepositor
 from backend.control.domain.enums import EstadoMovimiento
 from backend.control.domain.movimiento_credibilidad import MovimientoCredibilidad
 from backend.control.domain.politica_credibilidad import TipoMovimiento
-from backend.control.infraestructure.models import MovimientoCredibilidadModel as M
+from backend.control.infrastructure.models import MovimientoCredibilidadModel as M
 from backend.prestamos.domain.enums import EstadoPrestamo
 from backend.prestamos.domain.reserva import ESTADOS_ACTIVOS
-from backend.prestamos.infraestructure.models import PrestamoModel, ReservaModel
-from backend.usuarios.infraestructure.models import UsuarioModel
+from backend.prestamos.infrastructure.models import PrestamoModel, ReservaModel
+from backend.usuarios.infrastructure.models import UsuarioModel
 
 
 class SqlCredibilidadRepository(CredibilidadRepository):

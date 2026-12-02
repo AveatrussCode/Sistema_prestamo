@@ -1,9 +1,9 @@
 ﻿"""Carga datos de catálogo sin modificar registros existentes.
-Ejecutar: python -m backend.recursos.infraestructure.seed_demo
+Ejecutar: python -m backend.recursos.infrastructure.seed_demo
 """
 from sqlalchemy.orm import Session
 from backend.database import SessionLocal
-from backend.recursos.infraestructure.models import CategoriaModel, ObjetoModel
+from backend.recursos.infrastructure.models import CategoriaModel, ObjetoModel
 from backend.recursos.domain.enums import EstadoDeDisponibilidad, EstadoFisico
 
 CATEGORIAS = {

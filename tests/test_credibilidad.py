@@ -11,16 +11,16 @@ from sqlalchemy.orm import sessionmaker
 
 from backend.control.application.credibilidad_service import CredibilidadService
 from backend.control.domain import politica_credibilidad as P
-from backend.control.infraestructure.models import MovimientoCredibilidadModel
-from backend.control.infraestructure.sql_credibilidad_repository import SqlCredibilidadRepository
+from backend.control.infrastructure.models import MovimientoCredibilidadModel
+from backend.control.infrastructure.sql_credibilidad_repository import SqlCredibilidadRepository
 from backend.database import Base
 from backend.prestamos.domain.enums import EstadoPrestamo
 from backend.prestamos.domain.reserva import EstadoReserva
-from backend.prestamos.infraestructure.models import PrestamoModel, ReservaModel
+from backend.prestamos.infrastructure.models import PrestamoModel, ReservaModel
 from backend.recursos.domain.enums import EstadoFisico
-from backend.recursos.infraestructure.models import CategoriaModel, ObjetoModel  # noqa: F401
+from backend.recursos.infrastructure.models import CategoriaModel, ObjetoModel  # noqa: F401
 from backend.shared.errors import DomainError
-from backend.usuarios.infraestructure.models import EstudianteModel, ProfesorModel
+from backend.usuarios.infrastructure.models import EstudianteModel, ProfesorModel
 
 HOY = date.today()
 

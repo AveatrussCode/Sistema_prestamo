@@ -2,18 +2,18 @@ from datetime import date
 from sqlalchemy import select, update, exists
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from backend.prestamos.domain.Prestamo import Prestamo
+from backend.prestamos.domain.prestamo import Prestamo
 from backend.prestamos.domain.devolucion import Devolucion
 from backend.prestamos.domain.enums import EstadoPrestamo
 from backend.prestamos.domain.reserva import EstadoReserva
-from backend.prestamos.infraestructure.models import PrestamoModel, ReservaModel, DevolucionModel
+from backend.prestamos.infrastructure.models import PrestamoModel, ReservaModel, DevolucionModel
 from backend.recursos.domain.enums import EstadoDeDisponibilidad, EstadoFisico
-from backend.recursos.infraestructure.models import ObjetoModel
+from backend.recursos.infrastructure.models import ObjetoModel
 from backend.shared.errors import ConflictError, DomainError, NotFoundError
 from backend.usuarios.domain.usuario import EstadoUsuario
-from backend.usuarios.infraestructure.models import UsuarioModel
+from backend.usuarios.infrastructure.models import UsuarioModel
 from backend.control.application.credibilidad_service import CredibilidadService
-from backend.control.infraestructure.sql_credibilidad_repository import SqlCredibilidadRepository
+from backend.control.infrastructure.sql_credibilidad_repository import SqlCredibilidadRepository
 
 
 class PrestamoService:

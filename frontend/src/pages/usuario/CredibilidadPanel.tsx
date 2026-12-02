@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { miCredibilidad } from '../api/credibilidad'
-import type { MiCredibilidad } from '../api/credibilidad'
+import { miCredibilidad } from '../../api/credibilidad'
+import type { MiCredibilidad } from '../../api/credibilidad'
 
 export default function CredibilidadPanel() {
   const [c, setC] = useState<MiCredibilidad | null>(null)

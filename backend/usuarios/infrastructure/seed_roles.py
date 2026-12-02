@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from backend.usuarios.domain.rol import NombreRol, NivelRol
-from backend.usuarios.infraestructure.usuario_repository import RolRepository
+from backend.usuarios.infrastructure.usuario_repository import RolRepository
 
 
 # Definición de los roles del sistema con sus permisos

@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
-from backend.usuarios.infraestructure.usuario_repository import RolRepository
+from backend.usuarios.infrastructure.usuario_repository import RolRepository
 
 
 router = APIRouter(prefix="/roles", tags=["Roles"])

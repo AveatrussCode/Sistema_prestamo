@@ -12,7 +12,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from backend.control.application.reporte_pendientes_service import ReportePendientesService
-from backend.control.infraestructure.sql_pendiente_devolucion_repository import SqlPendienteDevolucionRepository
+from backend.control.infrastructure.sql_pendiente_devolucion_repository import SqlPendienteDevolucionRepository
 from backend.control.presentation.reporte_equipo_routes import router as equipo_router
 from backend.control.presentation.reporte_mensual_routes import router as mensual_router
 from backend.control.presentation.reporte_usuario_routes import router as usuario_router

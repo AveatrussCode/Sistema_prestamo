@@ -1,6 +1,6 @@
 from backend.usuarios.domain.usuario import Estudiante, Profesor, Administrativo, EstadoUsuario
 from backend.usuarios.domain.rol import NombreRol
-from backend.usuarios.infraestructure.usuario_repository import RolRepository
+from backend.usuarios.infrastructure.usuario_repository import RolRepository
 from backend.control.domain.politica_credibilidad import escala
 
 

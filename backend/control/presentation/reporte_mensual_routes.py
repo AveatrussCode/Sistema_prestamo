@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from backend.control.application.reporte_periodo_service import ReportePeriodoService
-from backend.control.infraestructure.sql_periodo_reporte_repository import SqlPeriodoReporteRepository
+from backend.control.infrastructure.sql_periodo_reporte_repository import SqlPeriodoReporteRepository
 from backend.database import get_db
 
 router = APIRouter()

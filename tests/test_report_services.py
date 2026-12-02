@@ -19,7 +19,7 @@ from backend.control.domain.historial_usuario import DatosUsuario, PrestamoDeUsu
 from backend.control.domain.periodo_reporte_repository import PeriodoReporteRepository
 from backend.control.domain.registro_prestamo import DatosEquipo, RegistroPrestamo, RegistroReserva
 from backend.control.domain.usuario_reporte_repository import UsuarioReporteRepository
-from backend.prestamos.domain.Prestamo import Prestamo
+from backend.prestamos.domain.prestamo import Prestamo
 from backend.prestamos.domain.enums import EstadoPrestamo
 from backend.shared.errors import DomainError, NotFoundError
 

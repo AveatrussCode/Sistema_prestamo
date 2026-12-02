@@ -1,14 +1,14 @@
 from backend.usuarios.presentation.auth_routes import administrador
 from fastapi import APIRouter, Depends, HTTPException, Query, File, UploadFile, Response
 from pydantic import BaseModel, Field, ConfigDict
-from backend.recursos.infraestructure.models import CategoriaModel, ObjetoModel
+from backend.recursos.infrastructure.models import CategoriaModel, ObjetoModel
 from sqlalchemy.orm import Session
 from pathlib import Path
 
 from backend.database import get_db
 from backend.recursos.domain.enums import EstadoDeDisponibilidad, EstadoFisico
 from backend.recursos.domain.objeto import Objeto
-from backend.recursos.infraestructure.sql_objeto_repository import SqlObjetoRepository
+from backend.recursos.infrastructure.sql_objeto_repository import SqlObjetoRepository
 from backend.shared.errors import DomainError, NotFoundError
 
 router = APIRouter(prefix="/objetos", tags=["Objetos"])
@@ -163,7 +163,7 @@ def validar_categoria(db: Session, categoria_id: int):
         raise HTTPException(400, 'La categoría está desactivada.')
 
 def comprobar_sin_prestamo_activo(db: Session, objeto_id: int):
-    from backend.prestamos.infraestructure.models import PrestamoModel
+    from backend.prestamos.infrastructure.models import PrestamoModel
     from backend.prestamos.domain.enums import EstadoPrestamo
     if db.query(PrestamoModel).filter_by(objeto_id=objeto_id, estado=EstadoPrestamo.ACTIVO).first():
         raise HTTPException(409, 'El equipo tiene un préstamo activo. Registra su devolución antes de cambiar su disponibilidad o eliminarlo.')

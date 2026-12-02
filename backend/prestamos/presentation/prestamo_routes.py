@@ -3,7 +3,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 from backend.database import get_db
 from backend.prestamos.application.prestamo_service import PrestamoService, prestamo_dict
-from backend.usuarios.presentation.auth_routes import usuario_actual, administrador
+from backend.usuarios.presentation.auth_routes import usuario_actual, administrador, es_admin
 from backend.recursos.domain.enums import EstadoFisico
 
 router = APIRouter(prefix='/prestamos', tags=['Préstamos'])
@@ -33,5 +33,4 @@ def devolver(prestamo_id: int, datos: DevolucionCreate, actor=Depends(administra
 
 @router.get('/')
 def listar(actor=Depends(usuario_actual), db: Session = Depends(get_db)):
-    admin = bool(actor.rol and actor.rol.nombre == 'ADMIN')
-    return [prestamo_dict(p, db) for p in PrestamoService(db).listar(None if admin else actor.id)]
+    return [prestamo_dict(p, db) for p in PrestamoService(db).listar(None if es_admin(actor) else actor.id)]

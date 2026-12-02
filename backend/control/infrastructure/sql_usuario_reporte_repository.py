@@ -4,10 +4,10 @@ from sqlalchemy.orm import Session
 
 from backend.control.domain.historial_usuario import DatosUsuario, PrestamoDeUsuario, ReservaDeUsuario
 from backend.control.domain.usuario_reporte_repository import UsuarioReporteRepository
-from backend.prestamos.domain.Prestamo import Prestamo
-from backend.prestamos.infraestructure.models import DevolucionModel, PrestamoModel, ReservaModel
-from backend.recursos.infraestructure.models import ObjetoModel
-from backend.usuarios.infraestructure.models import UsuarioModel
+from backend.prestamos.domain.prestamo import Prestamo
+from backend.prestamos.infrastructure.models import DevolucionModel, PrestamoModel, ReservaModel
+from backend.recursos.infrastructure.models import ObjetoModel
+from backend.usuarios.infrastructure.models import UsuarioModel
 
 
 class SqlUsuarioReporteRepository(UsuarioReporteRepository):

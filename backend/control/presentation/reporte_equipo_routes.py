@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from backend.control.application.reporte_equipo_service import ReporteEquipoService
-from backend.control.infraestructure.sql_equipo_reporte_repository import SqlEquipoReporteRepository
+from backend.control.infrastructure.sql_equipo_reporte_repository import SqlEquipoReporteRepository
 from backend.database import get_db
 
 router = APIRouter()

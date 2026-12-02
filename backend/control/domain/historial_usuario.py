@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from backend.prestamos.domain.enums import EstadoPrestamo
-from backend.prestamos.domain.Prestamo import Prestamo
+from backend.prestamos.domain.prestamo import Prestamo
 
 
 @dataclass

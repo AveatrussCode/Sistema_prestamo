@@ -5,11 +5,11 @@ from sqlalchemy.orm import Session
 
 from backend.control.domain.periodo_reporte_repository import PeriodoReporteRepository
 from backend.control.domain.registro_prestamo import RegistroPrestamo, RegistroReserva
-from backend.control.infraestructure.sql_registros import (
+from backend.control.infrastructure.sql_registros import (
     a_registro_prestamo, a_registro_reserva, consulta_prestamos, consulta_reservas,
 )
 from backend.prestamos.domain.enums import EstadoPrestamo
-from backend.prestamos.infraestructure.models import PrestamoModel, ReservaModel
+from backend.prestamos.infrastructure.models import PrestamoModel, ReservaModel
 
 
 class SqlPeriodoReporteRepository(PeriodoReporteRepository):

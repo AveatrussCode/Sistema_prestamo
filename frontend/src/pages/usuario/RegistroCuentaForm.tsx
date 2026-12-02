@@ -1,7 +1,7 @@
 ﻿import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { register } from '../api/auth'
-import type { RegistroCuenta } from '../api/auth'
+import { register } from '../../api/auth'
+import type { RegistroCuenta } from '../../api/auth'
 import './registro.css'
 
 export default function RegistroCuentaForm({ onCancel }: { onSuccess?: () => void; onCancel: () => void }) {

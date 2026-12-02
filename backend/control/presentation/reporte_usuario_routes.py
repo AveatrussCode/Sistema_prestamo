@@ -3,9 +3,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from backend.control.application.reporte_usuario_service import ReporteUsuarioService
-from backend.control.infraestructure.sql_usuario_reporte_repository import SqlUsuarioReporteRepository
+from backend.control.infrastructure.sql_usuario_reporte_repository import SqlUsuarioReporteRepository
 from backend.database import get_db
-from backend.usuarios.presentation.auth_routes import usuario_actual
+from backend.usuarios.presentation.auth_routes import usuario_actual, es_admin
 
 router = APIRouter()
 
@@ -21,7 +21,7 @@ def reporte_de_usuario(
     actor=Depends(usuario_actual),
     servicio: ReporteUsuarioService = Depends(get_reporte_usuario_service),
 ):
-    es_admin = bool(actor.rol and actor.rol.nombre == "ADMIN")
-    if actor.id != id_usuario and not es_admin:
+    admin = es_admin(actor)
+    if actor.id != id_usuario and not admin:
         raise HTTPException(403, "Solo puedes ver tu propio reporte.")
     return servicio.generar(id_usuario)

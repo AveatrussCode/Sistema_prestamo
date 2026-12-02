@@ -4,7 +4,6 @@ from typing import Optional
 
 from backend.control.domain import politica_credibilidad as P
 from backend.control.domain.credibilidad_repository import CredibilidadRepository
-from backend.control.domain.enums import EstadoMovimiento
 from backend.control.domain.movimiento_credibilidad import MovimientoCredibilidad
 from backend.control.domain.politica_credibilidad import TipoMovimiento as T
 from backend.prestamos.application.ports import CredibilidadPort

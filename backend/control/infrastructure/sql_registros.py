@@ -5,10 +5,10 @@ Cada repositorio parte de `consulta_prestamos()` / `consulta_reservas()` y solo 
 from sqlalchemy import select
 
 from backend.control.domain.registro_prestamo import RegistroPrestamo, RegistroReserva
-from backend.prestamos.domain.Prestamo import Prestamo
-from backend.prestamos.infraestructure.models import DevolucionModel, PrestamoModel, ReservaModel
-from backend.recursos.infraestructure.models import ObjetoModel
-from backend.usuarios.infraestructure.models import UsuarioModel
+from backend.prestamos.domain.prestamo import Prestamo
+from backend.prestamos.infrastructure.models import DevolucionModel, PrestamoModel, ReservaModel
+from backend.recursos.infrastructure.models import ObjetoModel
+from backend.usuarios.infrastructure.models import UsuarioModel
 
 
 def consulta_prestamos():

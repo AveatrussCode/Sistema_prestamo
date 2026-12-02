@@ -3,7 +3,6 @@
 Uso:  python -X utf8 scripts/migrar_solicitudes.py
 """
 import os
-import sys
 from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text, inspect

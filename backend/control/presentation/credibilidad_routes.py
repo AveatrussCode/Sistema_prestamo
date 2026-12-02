@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from backend.control.application.credibilidad_service import CredibilidadService, ResumenCredibilidad
 from backend.control.domain import politica_credibilidad as P
 from backend.control.domain.movimiento_credibilidad import MovimientoCredibilidad
-from backend.control.infraestructure.sql_credibilidad_repository import SqlCredibilidadRepository
+from backend.control.infrastructure.sql_credibilidad_repository import SqlCredibilidadRepository
 from backend.database import get_db
 from backend.usuarios.presentation.auth_routes import administrador, usuario_actual
 

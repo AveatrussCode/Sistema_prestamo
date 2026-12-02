@@ -92,8 +92,3 @@ ARQUITECTURA DEL SISTEMA DE PRÉSTAMOS (EPCC)
 
   scripts/  utilidades que se ejecutan a mano (migrar, respaldar, verificar)
   tests/    pruebas automáticas; actualmente fallan (4 de 4)
-
-10. PENDIENTE
-
-  - Los reportes por equipo, mensual y por usuario están reservados, sin implementar.
-  - Notificaciones y penalizaciones no están conectadas en esta rama.

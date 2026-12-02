@@ -1,0 +1,99 @@
+ARQUITECTURA DEL SISTEMA DE PRÉSTAMOS (EPCC)
+
+1. VISTA GENERAL
+
+  Navegador (React + TypeScript, Vite, puerto 5173)
+        |  peticiones HTTP, sesión por cookie
+        v
+  API (FastAPI, puerto 8000)
+        |  SQLAlchemy
+        v
+  Base de datos: PostgreSQL en Neon
+  (si no hay DATABASE_URL, usa un archivo SQLite local)
+
+2. MÓDULOS DEL BACKEND (carpeta backend/)
+
+  usuarios/   registro, inicio de sesión, perfiles, roles, aprobación de cuentas
+  recursos/   categorías y equipos (objetos), con sus imágenes
+  prestamos/  reservas, entregas y devoluciones
+  control/    reportes; también modelos de notificación y penalización
+  shared/     errores comunes y envío de correos
+  database.py conexión a la base de datos
+
+3. CAPAS DENTRO DE LOS MÓDULOS
+
+  presentation/    rutas HTTP: reciben la petición y responden
+  application/     casos de uso: coordinan los pasos de una operación
+  domain/          entidades, estados y reglas del negocio
+  infrastructure/  tablas y acceso a la base de datos
+
+  Recorrido de crear una reserva:
+    reserva_routes -> ReservaService -> Reserva (reglas)
+                                     -> repositorios -> base de datos
+
+  No todos los módulos tienen las cuatro capas (recursos no tiene application).
+  La separación tampoco es estricta:
+    - PrestamoService usa directamente las tablas y SQLAlchemy.
+    - Algunas rutas consultan la base sin pasar por application.
+    - auth_routes concentra rutas, contraseñas, sesiones y permisos.
+
+4. ARRANQUE (main.py)
+
+  - Crea las tablas que falten (create_all). No modifica las que ya existen.
+  - Registra las rutas.
+  - Carga los roles iniciales.
+  - Traduce errores: DomainError=400, NotFoundError=404, ConflictError=409.
+
+5. RUTAS Y PERMISOS
+
+  /auth        registro y sesión
+  /usuarios    administración (solo administrador); incluye la constancia de
+               matrícula, para el propio usuario o el administrador
+  /roles       solo administrador
+  /categorias  con sesión; crear requiere administrador
+  /objetos     con sesión; crear, editar y borrar requieren administrador
+  /reservas    con sesión; confirmar y finalizar requieren administrador
+  /prestamos   con sesión; entregar y devolver requieren administrador
+  /reportes    solo administrador
+
+6. TABLAS
+
+  roles, usuarios, cuentas, sesiones
+  categorias, objetos
+  reservas, prestamos, devoluciones
+
+  Estudiante, profesor y administrativo comparten la tabla "usuarios";
+  la columna "tipo" los distingue.
+
+7. FLUJO PRINCIPAL
+
+  1) La persona se registra (el estudiante adjunta su constancia en PDF).
+  2) El administrador aprueba la cuenta.
+  3) El usuario reserva un equipo: reserva PENDIENTE.
+  4) El administrador la confirma: CONFIRMADA.
+  5) El administrador entrega el equipo: se crea el préstamo, la reserva
+     pasa a FINALIZADA y el equipo a PRESTADO.
+  6) El administrador registra la devolución. El equipo vuelve a estar
+     disponible, o queda no disponible si está dañado.
+
+8. FRONTEND (frontend/src/)
+
+  main.tsx          punto de entrada
+  api/              comunicación con el backend
+  pages/login       inicio de sesión
+  pages/workspace   menú y navegación según el usuario
+  pages/catalogo    equipos
+  pages/reservas    reservas
+  pages/prestamos   entregas y devoluciones
+  pages/reportes    reportes
+  pages/usuario     registro, perfil y administración de usuarios
+
+9. OTRAS CARPETAS
+
+  scripts/  utilidades que se ejecutan a mano (migrar, respaldar, verificar)
+  tests/    pruebas automáticas; actualmente fallan (4 de 4)
+
+10. PENDIENTE
+
+  - Los reportes por equipo, mensual y por usuario están reservados, sin implementar.
+  - Notificaciones y penalizaciones no están conectadas en esta rama.

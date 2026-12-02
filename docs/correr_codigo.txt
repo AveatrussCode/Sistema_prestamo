@@ -1,0 +1,60 @@
+Linux:
+1.primera vez
+
+1.1
+
+
+cd ~/Documentos
+git clone -b limpieza2 https://github.com/AveatrussCode/Sistema_prestamo.git Sistema_prestamos
+cd Sistema_prestamos
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp -n .env.example .env
+
+1.2.base de datos (pegar la linea DATABASE_URL de Neon, guardar con Ctrl+O, Enter y salir con Ctrl+X)
+nano .env
+
+1.3.instalar frontend
+cd frontend && npm ci
+
+//ahora si correr programa
+
+2.backend
+cd ~/Documentos/Sistema_prestamos
+source .venv/bin/activate
+python -m uvicorn main:app --reload --port 8000
+
+3.frontend (en otra terminal)
+cd ~/Documentos/Sistema_prestamos/frontend
+npm run dev -- --host 127.0.0.1 --port 5173
+
+Abrir en el navegador: http://127.0.0.1:5173
+
+
+Windows:
+1.primera vez
+1.1
+cd ~\Documents
+git clone -b limpieza2 https://github.com/AveatrussCode/Sistema_prestamo.git Sistema_prestamos
+cd Sistema_prestamos
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+
+1.2.base de datos (pegar la linea DATABASE_URL de Neon, guardar y cerrar el Bloc de notas)
+notepad .env
+
+1.3.instalar frontend
+cd frontend
+npm.cmd ci
+
+2.backend
+cd ~\Documents\Sistema_prestamos
+.venv\Scripts\python -X utf8 -m uvicorn main:app --reload --port 8000
+
+3.frontend (en otra terminal)
+cd ~\Documents\Sistema_prestamos\frontend
+npm.cmd run dev -- --host 127.0.0.1 --port 5173
+
+Abrir en el navegador: http://127.0.0.1:5173
